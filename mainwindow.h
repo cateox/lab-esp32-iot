@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QSqlQueryModel>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -17,7 +18,13 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+private slots:
+    void on_pushButtonGuardar_clicked();
+    void on_pushButtonActualizar_clicked();
+
 private:
     Ui::MainWindow *ui;
+    QSqlQueryModel *modelo;
+    void cargarMediciones();
 };
 #endif // MAINWINDOW_H
